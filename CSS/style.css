@@ -1,0 +1,532 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #fdf6ec;
+  color: #1f2937;
+}
+
+/* HEADER */
+header {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 350px;
+}
+.logo-area { display: flex; align-items: center; gap: 12px; }
+.logo-icon {
+  width: 45px; height: 45px;
+  background: #f0592a;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 20px;
+}
+.brand h1 { font-size: 24px; font-weight: 700; }
+.brand p { font-size: 14px; color: #9ca3af; }
+
+.header-actions { display: flex; align-items: center; gap: 20px; }
+.icon-btn {
+  background: none; border: none; cursor: pointer;
+  color: #4b5563; font-size: 20px;
+}
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px solid #f0592a;
+  object-fit: cover;
+}
+
+.menu-label { display: none; }
+.icon-btn.profile-btn {
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+/* MAIN CARD */
+main {
+  display: flex;
+  justify-content: center;
+  padding: 40px 24px;
+}
+.recipe-card {
+  display: flex;
+  max-width: 1200px;
+  width: 100%;
+  height: 740px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+}
+
+.card-image {
+  position: relative;
+  flex: 1;
+  max-width: 480px;
+}
+.card-image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rating-badge {
+  position: absolute;
+  top: 18px; left: 18px;
+  background: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex; align-items: center; gap: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.rating-badge .stars { color: #f5b400; }
+.rating-badge .reviews { color: #9ca3af; font-weight: 400; }
+
+.meta-box {
+  position: absolute;
+  bottom: 16px; left: 16px; right: 16px;
+  background: #fff;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.meta-item { text-align: center; }
+.meta-item .icon { font-size: 18px; margin-bottom: 4px; }
+.meta-item .label { font-size: 11px; color: #9ca3af; }
+.meta-item .value { font-size: 14px; font-weight: 700; }
+
+
+.fa-clock{ color: #FF6900;}
+.fa-fire-burner{ color: #FB2C36;}
+.fa-users{ color: #2B7FFF;}
+
+.card-details {
+  flex: 1;
+  padding: 36px 44px;
+  min-width: 480px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tags { display: flex; gap: 8px; margin-bottom: 14px; }
+.tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tag.difficulty { background: #dcfce7; color: #16a34a; }
+.tag.category { background: #dbeafe; color: #2563eb; }
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.title-row h2 { font-size: 30px; font-weight: 800; }
+.title-actions { display: flex; gap: 8px; }
+.title-actions button {
+  width: 38px; height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: #fdece3;
+  color: #f0592a;
+  cursor: pointer;
+  font-size: 15px;
+}
+.subtitle { color: #6b7280; margin: 8px 0 20px; font-size: 15px; }
+
+.prep-warning {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.prep-warning i {
+  color: #ef4444;
+  font-size: 16px;
+  margin-top: 3px;
+}
+.prep-warning-title {
+  font-weight: 700;
+  color: #b91c1c;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.prep-warning-text {
+  color: #ef4444;
+  font-size: 14px;
+  line-height: 1.4;
+}
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 20px;
+}
+.tab {
+  background: none;
+  border: none;
+  padding-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid transparent;
+}
+.tab i { font-size: 14px; }
+.tab.active {
+  color: #f0592a;
+  border-bottom-color: #f0592a;
+}
+
+.tab-panel { display: none; flex: 1; overflow-y: auto; }
+.tab-panel.active { display: block; }
+
+/* INGREDIENTS */
+.ingredient-list {
+  list-style: none;
+  background: #fdf6ec;
+  border-radius: 16px;
+  padding: 18px;
+}
+.ingredient-list li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 4px;
+  font-size: 15px;
+  color: #374151;
+}
+.num-badge {
+  min-width: 24px; height: 24px;
+  background: #f0592a;
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* INSTRUCTIONS */
+.instruction-list {
+  list-style: none;
+  background: transparent;
+  padding: 4px;
+}
+.instruction-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 4px;
+}
+.step-badge {
+  min-width: 34px;
+  height: 34px;
+  background: #f0592a;
+  color: #fff;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.instruction-list p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #374151;
+  margin: 0;
+}
+
+/* NUTRITION */
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  background: transparent;
+  padding: 4px;
+}
+.nutrient-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.nutrient-icon {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.nutrient-icon.cal     { background: #ffedd5; color: #f97316; }
+.nutrient-icon.protein { background: #dbeafe; color: #3b82f6; }
+.nutrient-icon.carbs   { background: #fef9c3; color: #eab308; }
+.nutrient-icon.fat     { background: #fee2e2; color: #ef4444; }
+.nutrient-icon.fiber   { background: #dcfce7; color: #22c55e; }
+.nutrient-icon.sodium  { background: #fce7f3; color: #ec4899; }
+
+.nutrient-label {
+  flex: 1;
+  font-size: 14px;
+  color: #4b5563;
+  font-weight: 500;
+}
+.nutrient-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* CHEF'S TIPS */
+.tip-list {
+  list-style: none;
+  background: transparent;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tip-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fdf6ec;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.tip-icon {
+  min-width: 26px; height: 26px;
+  background: #f0592a;
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.tip-list p {
+  font-size: 15px;
+  color: #374151;
+  margin: 0;
+}
+.try-another {
+  margin-top: 20px;
+  background: linear-gradient(90deg, #f0592a, #e0362a);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 40%;
+}
+
+@media (max-width: 800px) {
+  .recipe-card { flex-direction: column; }
+  .card-image { min-height: 320px; }
+}
+
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .recipe-card {
+    flex-direction: column;
+    height: auto;
+    max-width: 700px;
+  }
+
+  .card-image {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    height: 400px;
+  }
+
+  .card-details {
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    padding: 28px 32px;
+    overflow: visible;
+  }
+
+  .tab-panel {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  main {
+    padding: 24px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .brand h1 {
+    font-size: 15px;
+  }
+
+  .brand p {
+    font-size: 11px;
+  }
+
+  .hamburger-btn {
+    display: block;
+  }
+
+  .header-actions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    padding: 6px 0;
+    flex-direction: column;
+    gap: 0;
+    z-index: 20;
+  }
+
+  .header-actions.open {
+    display: flex;
+  }
+
+  .header-actions.open .icon-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .header-actions.open .icon-btn:last-child {
+    border-bottom: none;
+  }
+
+  .header-actions.open .icon-btn i {
+    width: 18px;
+    font-size: 15px;
+  }
+
+  .header-actions.open .fa-gear {
+    color: #f0592a;
+  }
+
+  .header-actions.open .menu-label {
+    display: inline;
+  }
+
+  .header-actions.open .avatar {
+    width: 24px;
+    height: 24px;
+  }
+
+  header {
+    position: relative;
+  }
+
+  .card-image {
+    height: 280px;
+  }
+
+  .rating-badge {
+    font-size: 12px;
+    padding: 5px 10px;
+    top: 12px;
+    left: 12px;
+  }
+
+  .meta-box {
+    padding: 10px 6px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .meta-item .icon { font-size: 15px; }
+  .meta-item .label { font-size: 10px; }
+  .meta-item .value { font-size: 12px; }
+
+  .card-details {
+    padding: 20px;
+  }
+
+  .title-row h2 {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .tags {
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+
+  .tabs {
+    gap: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab {
+    font-size: 13px;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .nutrition-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .try-another {
+    font-size: 14px;
+    padding: 12px;
+  }
+}

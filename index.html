@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's For Dinner</title>
+<link rel="icon" href="images\recipe.png" type="image/x-icon">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="CSS\style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-area container">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <div class="brand">
+      <h1>What's For Dinner</h1>
+      <p>Your daily meal inspiration</p>
+    </div>
+  </div>
+
+  <button class="hamburger-btn" id="hamburgerBtn" title="Menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <div class="header-actions" id="headerActions">
+    <button class="icon-btn" title="Saved">
+      <i class="fa-solid fa-bookmark"></i>
+      <span class="menu-label">Saved Recipes</span>
+    </button>
+    <button class="icon-btn" title="Recently Viewed">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span class="menu-label">Recent</span>
+    </button>
+    <button class="icon-btn" title="Settings">
+      <i class="fa-solid fa-gear"></i>
+      <span class="menu-label">Settings</span>
+    </button>
+    <button class="icon-btn profile-btn" title="Profile">
+      <img class="avatar" src="images\avatar-4.jpg" alt="profile">
+      <span class="menu-label">Profile</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="recipe-card container" id="recipeCard">
+  </div>
+</main>
+
+<script src="Script\index.js"></script>
+<script>
+  document.getElementById('hamburgerBtn').addEventListener('click', () => {
+    document.getElementById('headerActions').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
